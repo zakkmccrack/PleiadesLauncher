@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun resetCmdLine() {
-        binding.cmdLine.setText("> ")
+        binding.cmdLine.setText("_> ")
         binding.cmdLine.setSelection(binding.cmdLine.text.toString().length)
         binding.cmdLine.requestFocus()
     }
@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         return when (keyCode) {
             KeyEvent.KEYCODE_ENTER -> {
-                val command = binding.cmdLine.text.toString().removePrefix("> ").trim();
+                val command = binding.cmdLine.text.toString().removePrefix("_> ").trim();
                 if(command.isNotEmpty()){
                     if(command == "clear"){
                         resetCmdLine()
@@ -45,11 +45,15 @@ class MainActivity : ComponentActivity() {
                         val pkg = (packageManager.getInstalledPackages(PackageManager.GET_META_DATA))
                         var out = ""
                         for (pack in pkg ) {
-                            out += ("\n\nInstalled package :" + pack.packageName);
-                            out += ("\nSource dir : " + pack.firstInstallTime);
-                            out += ("\nLaunch Activity :" + packageManager.getLaunchIntentForPackage(pack.packageName));
+                            if(packageManager.getLaunchIntentForPackage(pack.packageName) != null) {
+                                out += ("\n\nInstalled package :" + pack.packageName);
+                                out += ("\nLaunch Activity :" + packageManager.getLaunchIntentForPackage(
+                                    pack.packageName
+                                ));
+                            }
                         }
                         cmdText(out)
+                        resetCmdLine()
                     }
                     else{
                         launchApp(command)
