@@ -98,15 +98,12 @@ class MainActivity : ComponentActivity() {
                     if(command == "clear"){
                         resetCmdLine()
                     }
-                    else if(command == "list"){
+                    else if(command == "list" || command == "ls"){
                         val pkg = (packageManager.getInstalledPackages(PackageManager.GET_META_DATA))
                         var out = ""
                         for (pack in pkg ) {
                             if(packageManager.getLaunchIntentForPackage(pack.packageName) != null) {
                                 out += ("\n\nInstalled package :" + pack.packageName);
-                                out += ("\nLaunch Activity :" + packageManager.getLaunchIntentForPackage(
-                                    pack.packageName
-                                ));
                             }
                         }
                         cmdText(out)
